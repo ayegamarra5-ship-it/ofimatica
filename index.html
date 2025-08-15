@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economía: Conceptos, Historia y Quiz</title>
+    <!-- Carga de Tailwind CSS para un diseño moderno y responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos base para la tipografía y el fondo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Color de fondo azul-gris claro */
+            color: #334155; /* Color de texto más oscuro para legibilidad */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Alineado al inicio para permitir scroll */
+            min-height: 100vh;
+        }
+        /* Contenedor principal de la aplicación */
+        .container {
+            width: 100%;
+            max-width: 960px;
+            margin: 2rem auto;
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* Esquinas más redondeadas */
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08); /* Sombra más fuerte */
+            padding: 2rem;
+            box-sizing: border-box; /* Incluye padding en el ancho total */
+        }
+        /* Botones de navegación */
+        .nav-button {
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.75rem; /* Botones redondeados */
+            font-weight: 600;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            border: 2px solid transparent; /* Borde para el estado activo */
+            color: #475569; /* Texto gris ligeramente más oscuro */
+            background-color: #e2e8f0; /* Fondo gris más claro */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            flex-shrink: 0; /* Evita que los botones se encogan en pantallas pequeñas */
+        }
+        .nav-button:hover {
+            background-color: #cbd5e1; /* Más claro al pasar el ratón */
+            color: #1e293b;
+        }
+        .nav-button.active {
+            background-color: #3b82f6; /* Azul para el botón activo */
+            color: #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.5), 0 4px 6px -2px rgba(59, 130, 246, 0.2);
+            border-color: #2563eb; /* Borde azul más oscuro */
+        }
+        /* Contenido de cada sección */
+        .section-content {
+            display: none; /* Oculta todas las secciones por defecto */
+            padding-top: 1.5rem;
+        }
+        .section-content.active {
+            display: block; /* Muestra la sección activa */
+        }
+        /* Estilos de encabezados */
+        h1, h2, h3 {
+            color: #1e293b; /* Color de encabezado más oscuro */
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-top: 2rem; }
+        h3 { font-size: 1.5rem; margin-top: 1.5rem; }
+        /* Estilos de párrafos y listas */
+        p, ul, ol {
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+        ul, ol {
+            margin-left: 1.5rem;
+            list-style-type: disc;
+        }
+        ol {
+            list-style-type: decimal;
+        }
+        strong {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* Estilos específicos para el Quiz */
+        .quiz-option {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+        }
+        .quiz-option:hover {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+        }
+        .quiz-option.selected {
+            background-color: #bfdbfe;
+            border-color: #2563eb;
+            font-weight: 600;
+        }
+        .quiz-option.correct {
+            background-color: #d1fae5; /* Verde para la respuesta correcta */
+            border-color: #059669;
+            font-weight: 600;
+        }
+        .quiz-option.incorrect {
+            background-color: #fee2e2; /* Rojo para la respuesta incorrecta */
+            border-color: #dc2626;
+            font-weight: 600;
+        }
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-style: italic;
+            background-color: #e0f2fe; /* Azul claro para la retroalimentación */
+            border: 1px solid #93c5fd;
+        }
+        .quiz-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            background-color: #10b981; /* Verde para las acciones del quiz */
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .quiz-button:hover {
+            background-color: #059669;
+        }
+        .quiz-button:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* Estilos para los acordeones (secciones colapsables) */
+        .accordion-header {
+            background-color: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .accordion-header:hover {
+            background-color: #e2e8f0;
+        }
+        .accordion-content {
+            padding: 1rem;
+            border-left: 2px solid #cbd5e1;
+            border-right: 2px solid #cbd5e1;
+            border-bottom: 2px solid #cbd5e1;
+            border-bottom-left-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+            display: none; /* Oculto por defecto */
+            overflow: hidden; /* Oculta el contenido desbordado */
+            max-height: 0; /* Utilizado para la animación de colapso */
+            transition: max-height 0.3s ease-out; /* Transición suave */
+        }
+        .accordion-content.active {
+            display: block; /* Muestra el contenido cuando está activo */
+            max-height: 10000px; /* Un valor grande para permitir la expansión total */
+        }
+        /* Icono de la flecha en los acordeones */
+        .accordion-header span {
+            transition: transform 0.3s ease-in-out;
+        }
+        .accordion-header.active span {
+            transform: rotate(180deg);
+        }
+
+        /* Estilos para la línea de tiempo */
+        #timeline-container {
+            border-left: 2px solid #a8a8a8; /* Línea vertical de la línea de tiempo */
+            padding-left: 1.5rem;
+        }
+        .timeline-event {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #cbd5e1; /* Separador entre eventos */
+        }
+        .timeline-event:last-child {
+            border-bottom: none; /* Eliminar el borde del último evento */
+        }
+        .timeline-event::before {
+            content: '';
+            position: absolute;
+            left: -2.3rem; /* Alineado con la línea vertical */
+            top: 0.3rem;
+            width: 1rem;
+            height: 1rem;
+            background-color: #3b82f6; /* Círculo en la línea */
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+        .timeline-event .year {
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        .timeline-event .description {
+            color: #334155;
+        }
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+            .nav-button {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.75rem; }
+            h3 { font-size: 1.25rem; }
+            .timeline-event::before {
+                left: -1.8rem;
+            }
+            #timeline-container {
+                padding-left: 1rem;
+            }
+        }
+        /* Estilos para el mapa mental */
+        .mind-map-node {
+            margin-left: 1rem;
+            padding-left: 0.5rem;
+            border-left: 2px solid #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+        .mind-map-node:first-child {
+            border-left: none;
+            margin-left: 0;
+            padding-left: 0;
+        }
+        .mind-map-title {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .mind-map-subtitle {
+            font-weight: 600;
+            color: #3b82f6;
+            margin-top: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .mind-map-item {
+            margin-bottom: 0.3rem;
+            margin-left: 1rem;
+        }
+        .mind-map-subitem {
+            margin-left: 2rem;
+            margin-bottom: 0.2rem;
+            list-style-type: none; /* Eliminar viñetas por defecto */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-6">🌎 Explorando la Economía 📚</h1>
+
+        <!-- Barra de navegación principal -->
+        <nav class="flex flex-wrap justify-center gap-3 mb-8">
+            <button id="nav-intro" class="nav-button active">Introducción</button>
+            <button id="nav-oferta-demanda" class="nav-button">Oferta y Demanda</button>
+            <button id="nav-equilibrio-mercado" class="nav-button">Equilibrio de Mercado</button>
+            <button id="nav-mapa-mental" class="nav-button">Mapa Mental</button>
+            <button id="nav-linea-tiempo" class="nav-button">Línea de Tiempo</button>
+            <button id="nav-quiz" class="nav-button">Quiz</button>
+            <button id="nav-podcast" class="nav-button">Podcast</button>
+        </nav>
+
+        <!-- Sección de Introducción (Capítulo I) -->
+        <div id="intro-section" class="section-content active">
+            <h2>Capítulo I: Introducción a la Economía</h2>
+            <p>La economía se define como la ciencia que estudia la satisfacción de las necesidades individuales y sociales. Etimológicamente, proviene de las voces griegas “oikos” (familia, casa o comunidad doméstica) y “nomos” (ley, gobierno o administración), significando el gobierno o administración de una casa.</p>
+            <h3>El Problema Económico Fundamental</h3>
+            <p>El problema económico fundamental reside en el dilema <strong>"necesidades-bienes"</strong>: las necesidades humanas son ilimitadas, mientras que los bienes y recursos disponibles para satisfacerlas son escasos. Esta escasez es una "ley milenaria".</p>
+            <p>Las sociedades han formulado tres interrogantes clásicos y sus respuestas históricas sobre cómo manejar la escasez:</p>
+            <ul class="list-disc ml-6">
+                <li><strong>¿Qué producir y en qué cantidades?</strong></li>
+                <li><strong>¿Cómo producir?</strong></li>
+                <li><strong>¿Para quién producir?</strong></li>
+            </ul>
+            <p>Las respuestas históricas a estos interrogantes han sido:</p>
+            <ul class="list-disc ml-6">
+                <li><strong>La tradición:</strong> Como en el antiguo Egipto, donde la ocupación se heredaba.</li>
+                <li><strong>El sistema de mando:</strong> Una autoridad central dicta qué, cómo y para quién producir (ej. sistemas socialistas y colectivistas).</li>
+                <li><strong>El sistema de mercado:</strong> Se basa en el mecanismo de precios de bienes y servicios.</li>
+            </ul>
+            <h3>La Economía como Ciencia Social</h3>
+            <p>La economía es una ciencia social, que busca comprender los aspectos económicos del comportamiento humano en grupo.</p>
+            <p>Definiciones clave de la economía incluyen:</p>
+            <ul class="list-disc ml-6">
+                <li>La manera en que se asignan los recursos escasos entre usos alternativos para satisfacer las necesidades humanas, siendo el estudio de la elección.</li>
+                <li>El estudio de las actividades del hombre en la vida cotidiana, especialmente la consecución y uso de los requisitos materiales del bienestar (Alfred Marshall).</li>
+                <li>La ciencia social que utiliza recursos escasos para alcanzar la máxima satisfacción de necesidades ilimitadas (McConnell).</li>
+                <li>El "arte de sacar el máximo provecho a la vida" (Bernard Shaw).</li>
+            </ul>
+            <h3>Evolución Histórica de la Economía (Doctrinas)</h3>
+            <!-- Acordeón para Mercantilismo -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Mercantilismo (Siglos XVI-XVIII)
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Se enfocaba en la acumulación de dinero (oro y plata) para enriquecer los Estados Nacionales, impulsando la manufactura, el comercio y la banca. Antonio Serra destacó la manufactura sobre la agricultura para la acumulación de riqueza. Fomentaban el proteccionismo (ej. Acta de Navegación de Cromwell, Jean Colbert).</p>
+                </div>
+            </div>
+            <!-- Acordeón para Fisiócratas -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Fisiócratas (Finales del Siglo XVIII)
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Defendían el individualismo y la ley natural. Sostenían que la riqueza provenía de la tierra ("produit net"). Su principio fundamental era el "laissez faire et laissez passer, le monde va de lui-meme" (dejar hacer, dejar pasar, el mundo cuidará de sí mismo), abogando por la no intervención estatal. Francois Quesnay fue su fundador y creador de la "tabla económica".</p>
+                </div>
+            </div>
+            <!-- Acordeón para Clásicos -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Clásicos (Revolución Industrial, finales del Siglo XVIII)
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <ul class="list-disc ml-6">
+                        <li><strong>Adam Smith (1776, "La Riqueza de las Naciones")</strong> exaltó el interés individual como incentivo económico y la producción (trabajo y medios disponibles) como fuente de riqueza. Es considerado el fundador de la microeconomía. Defendió la división del trabajo y la maquinaria, y el rol limitado del Estado (seguridad, justicia, obras públicas). Su concepto de la "mano invisible de la competencia" sugiere que el mercado se regula a sí mismo.</li>
+                        <li><strong>Thomas Malthus (1798)</strong> propuso la Ley de Rendimientos Decrecientes y advirtió sobre el crecimiento poblacional geométrico frente a una producción alimentaria limitada.</li>
+                        <li><strong>David Ricardo (1817)</strong> estudió la distribución de los productos y es conocido por el principio de la Ventaja Comparativa y la teoría de la Renta de la Tierra.</li>
+                        <li>Adoptaron el concepto de orden natural de los fisiócratas y leyes como el interés personal, la libre competencia, oferta y demanda.</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Acordeón para Socialistas Utópicos -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Socialistas Utópicos
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Buscaban eliminar las injusticias y lograr la igualdad (ej. Charles Fourier con el falansterio, Robert Owen con sistemas cooperativos y su influencia en sindicatos y cooperativas).</p>
+                </div>
+            </div>
+            <!-- Acordeón para Socialismo Científico -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Socialismo Científico
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Liderado por <strong>Karl Marx</strong> (autor de "El Capital"), que proponía el materialismo histórico, la lucha de clases, la teoría marxista del valor (basada en el trabajo humano), la plusvalía, la acumulación de capitales, la proletarización creciente y una tesis catastrófica sobre el fin del capitalismo.</p>
+                </div>
+            </div>
+            <!-- Acordeón para Neoclásicos -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Neoclásicos (Finales del Siglo XIX - Principios del XX)
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Un "renacer de los clásicos" que estudió conceptos como el mercado perfecto, la ley de la indiferencia, la utilidad final y marginal, y el equilibrio en micro y macroeconomía (ej. Stanley Jevons, Alfred Marshall).</p>
+                </div>
+            </div>
+            <!-- Acordeón para Keynesianismo -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Keynesianismo (John Maynard Keynes, 1930s)
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>En respuesta a la Gran Depresión, Keynes propuso que la economía moderna no alcanza el pleno empleo automáticamente y que puede existir equilibrio con desempleo. Defendió la intervención estatal a través del aumento del gasto público para restablecer el pleno empleo y estimular la demanda total.</p>
+                </div>
+            </div>
+            <!-- Acordeón para Monetarismo -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Monetarismo (Milton Friedman, segunda mitad del Siglo XX)
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Sostuvo que los precios reflejan los cambios en la oferta monetaria y abogó por su control moderado, combatiendo la intervención estatal y defendiendo los mercados libres.</p>
+                </div>
+            </div>
+            <h3>Ramas de la Economía</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Economía Positiva:</strong> Se ocupa de "lo que es o podría ser", describiendo y analizando los hechos económicos de manera objetiva. Permite hacer predicciones condicionadas.</li>
+                <li><strong>Economía Normativa:</strong> Efectúa proposiciones sobre "lo que debería ser", basándose en juicios de valor éticos, políticos o ideológicos.</li>
+            </ul>
+            <p>Dentro de la economía positiva, se distinguen:</p>
+            <ul class="list-disc ml-6">
+                <li><strong>Economía Descriptiva:</strong> Observa y analiza el comportamiento de los agentes económicos, recolectando y clasificando datos.</li>
+                <li><strong>Teoría Económica:</strong> Es el núcleo central; ordena lógicamente las formulaciones de la economía descriptiva para generar principios, leyes y modelos que expliquen y predigan fenómenos económicos. Su objetivo es la eficiencia en el uso de recursos escasos.</li>
+            </ul>
+            <p>Las dos grandes ramas de la economía son:</p>
+            <ul class="list-disc ml-6">
+                <li><strong>Microeconomía:</strong> Estudia las acciones económicas de individuos y grupos definidos (hogares, empresas) y los precios de bienes, servicios y factores de producción considerados individualmente. Se enfoca en la determinación de precios relativos. El flujo circular de la renta ilustra la interacción entre empresas y familias.</li>
+                <li><strong>Macroeconomía:</strong> Estudia la economía en su conjunto, expresada en agregados económicos como empleo global, inversión, consumo y renta nacional. Analiza relaciones entre magnitudes agregadas y las dimensiones globales de la vida económica.</li>
+            </ul>
+            <h3>Métodos de Investigación Económica</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Deductivo:</strong> Parte de proposiciones generales para inferir conclusiones particulares.</li>
+                <li><strong>Inductivo:</strong> Parte de enunciados particulares para inferir conclusiones universales. Ambos métodos se complementan.</li>
+            </ul>
+            <h3>Estática y Dinámica Económica</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Estática comparativa:</strong> Estudia y compara posiciones de equilibrio sin considerar el proceso de transición ("ceteris paribus").</li>
+                <li><strong>Dinámica económica:</strong> Observa los movimientos de un factor dentro de un medio cambiante, estudiando el proceso de ajuste y el movimiento de variables en el tiempo.</li>
+            </ul>
+            <h3>Conceptos de Sistema, Estructura y Régimen Económico</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Sistema económico:</strong> Conjunto coherente de instituciones jurídicas y sociales, medios técnicos y móviles dominantes para lograr el equilibrio económico.</li>
+                <li><strong>Régimen económico:</strong> Conjunto de reglas legales que rigen las actividades económicas dentro de un sistema.</li>
+                <li><strong>Estructura económica:</strong> Proporciones y relaciones que caracterizan un conjunto económico en el espacio y tiempo, indicando las características más sobresalientes de una economía (ej. grado de desarrollo por participación sectorial en el PIB).</li>
+            </ul>
+            <h3>Sistemas Económicos Diferenciados</h3>
+            <ol class="list-decimal ml-6">
+                <li><strong>Economía Cerrada:</strong> Búsqueda de automanutención, poder único de decisión, técnica rudimentaria (ej. economía feudal).</li>
+                <li><strong>Economía Artesanal:</strong> Obtención de bienes para satisfacer necesidades urbanas, propiedad privada, técnica artesanal (ej. Francia Siglo XIX).</li>
+                <li><strong>Capitalista:</strong> Objetivo de máximo beneficio, propiedad privada de medios de producción, libre concurrencia, Estado promueve la demanda con inversiones.</li>
+                <li><strong>Colectivista:</strong> Contrarrestar desigualdades capitalistas, no existe propiedad privada (sino colectiva) de medios de producción. Buscó plena ocupación, seguridad social y redistribución del ingreso (ej. URSS).</li>
+                <li><strong>Corporativo:</strong> El Estado controla corporaciones, existe propiedad privada pero el Estado orienta actividades (ej. Italia fascista).</li>
+            </ol>
+            <h3>Estructura Económica de Argentina</h3>
+            <!-- Acordeón para Sector Primario -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Sector Primario
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Agricultura, ganadería, silvicultura, pesca y minería (con datos de producción y exportación específicos de Argentina).</p>
+                    <p>Ejemplos de datos:</p>
+                    <ul class="list-disc ml-6">
+                        <li>2000-2004: El sector agrícola representa en promedio un 8.5% del PIB y emplea aproximadamente el 8% de la población activa.</li>
+                        <li>2002-2003: Se logra la apertura de casi 60 mercados para la carne vacuna argentina.</li>
+                        <li>2004: La cabaña argentina de ganado vacuno se estima en 53 millones de cabezas, con una expansión del 8.2% anual.</li>
+                        <li>2005: La producción de petróleo cae cerca del 3%. El ratio reservas/producción cae a 12 años, y las reservas son un 13% menores a 2004. La inversión en actividad minera supera los 2.500 millones de pesos.</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Acordeón para Sector Secundario -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Sector Secundario
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Industria manufacturera, automotriz, metalúrgica, química, textil, calzado, alimentos, bebidas y tabaco (con datos de crecimiento y participación en el PIB).</p>
+                    <p>Ejemplos de datos:</p>
+                    <ul class="list-disc ml-6">
+                        <li>1990: La ley de convertibilidad, desregulación de mercados y reforma del Estado impulsan un proceso de especialización industrial orientado a las exportaciones. La industria crece, pero el empleo en el sector manufacturero disminuye.</li>
+                        <li>2005: La producción industrial alcanza un récord, creciendo un 7.7% respecto a 2004 y superando el nivel máximo de 1998. Las industrias automotriz y construcción son las principales impulsoras. La producción de caucho y plástico aumenta un 10.3% anual.</li>
+                        <li>2006 (Perspectivas): Se espera que la producción industrial continúe con niveles altos, alta ocupación y fuertes inversiones. Las empresas automovilísticas prevén invertir cerca de 1.000 millones de pesos (350 millones de dólares).</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Acordeón para Sector Terciario -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Sector Terciario
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Transportes y comunicaciones, agua potable, telefonía, construcción, turismo y editoriales (con datos y evoluciones).</p>
+                    <p>Ejemplos de datos:</p>
+                    <ul class="list-disc ml-6">
+                        <li>2001: Crisis económica que revierte la tendencia del cambio estructural en la economía, afectando al sector servicios.</li>
+                        <li>2004: Recuperación del ingreso de los consumidores impulsa la participación de los servicios en las tasas de crecimiento del producto.</li>
+                        <li>2005: La cantidad de teléfonos móviles en servicio aumenta 68.2% anual, llegando a 21.015.000 unidades. La cantidad de líneas telefónicas fijas sube 1.6% anual, llegando a 8.884.000 líneas. Las editoriales argentinas publican 17.825 nuevos títulos (5.5% más que en 2004) y más de 61 millones de ejemplares. El gobierno argentino rescinde el contrato de concesión de Aguas Argentinas en marzo.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Oferta y Demanda (Capítulo II) -->
+        <div id="oferta-demanda-section" class="section-content">
+            <h2>Capítulo II: Oferta y Demanda - Conceptos Básicos</h2>
+            <p>Reafirma que el problema de la escasez y las necesidades ilimitadas son el fundamento de la economía. La eficiencia es clave: utilizar los recursos de la sociedad de la manera más provechosa para satisfacer necesidades, mejorando el bienestar de una persona sin empeorar el de otra.</p>
+            <h3>Teoría de las Necesidades</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Definición:</strong> Sensación de carencia unida al deseo de satisfacerla.</li>
+                <li><strong>Características:</strong> Ilimitadas en número, recurrentes, sustituibles, complementarias y susceptibles de ser creadas artificialmente.</li>
+                <li><strong>Tipos:</strong> Primarias/Secundarias, Regulares/Ocasionales, Presentes/Futuras, Individuales/Colectivas.</li>
+            </ul>
+            <h3>Teoría de los Bienes Económicos</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Definición:</strong> Cosa apta para satisfacer una necesidad y disponible para esa función.</li>
+                <li><strong>Condiciones para ser económico:</strong> Capaz de satisfacer una necesidad, escaso y accesible.</li>
+                <li><strong>Clasificación:</strong> Materiales/Inmateriales, Libres/Económicos (reproducibles)/Raros, Directos (consumo)/Indirectos (producción), Presentes/Futuros, Privados/Públicos, Inferiores/Normales.</li>
+            </ul>
+            <h3>Nociones Clave para el Funcionamiento del Mercado</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Mercado:</strong> Cualquier organización donde compradores y vendedores de un bien están en contacto directo, determinando precios y cantidades. Es un mecanismo de comunicación y coordinación. Existen mercados centralizados, descentralizados y electrónicos.</li>
+                <li><strong>Dinero:</strong> Herramienta ingeniosa que facilita el intercambio, superando las limitaciones del trueque. Es el medio de cambio.</li>
+                <li><strong>Precio:</strong> Razón de cambio o proporción en que se intercambia dinero por un bien o servicio; el valor de un bien expresado en dinero. Los bienes y servicios tienen precio porque son útiles y escasos.</li>
+            </ul>
+            <h3>La Demanda</h3>
+            <p>Cantidades que los consumidores desean adquirir de un bien.</p>
+            <ul class="list-disc ml-6">
+                <li><strong>Determinantes:</strong> Precio del bien (inversamente relacionada, Ley de la Demanda Decreciente), precios de otros bienes (complementarios/sustitutos), renta, gustos, expectativas.</li>
+                <li><strong>Movimiento a lo largo de la curva:</strong> Cambios en la cantidad demandada debido a variaciones en el precio del bien.</li>
+                <li><strong>Desplazamiento de la curva:</strong> Cambios en la demanda debido a variaciones en otros factores (ej. renta, gustos, precios de sustitutos/complementarios).</li>
+            </ul>
+            <h3>La Oferta</h3>
+            <p>Cantidades que los empresarios desean ofrecer de un bien.</p>
+            <ul class="list-disc ml-6">
+                <li><strong>Determinantes:</strong> Precio del bien (directamente relacionada, pendiente positiva debido a la ley de rendimientos marginales decrecientes), tecnología, costos de producción (precios de factores), objetivos empresariales, precios de otros bienes.</li>
+                <li><strong>Movimiento a lo largo de la curva:</strong> Cambios en la cantidad ofrecida debido a variaciones en el precio del bien.</li>
+                <li><strong>Desplazamiento de la curva:</strong> Cambios en la oferta debido a variaciones en otros factores (ej. tecnología, costos de factores, políticas gubernamentales).</li>
+            </ul>
+            <h3>El Equilibrio del Mercado</h3>
+            <ul class="list-disc ml-6">
+                <li>Se alcanza cuando la cantidad demandada es igual a la cantidad ofrecida a un precio determinado (precio de equilibrio).</li>
+                <li>El mercado tiende al equilibrio por las presiones de los excesos de oferta (excedente), que hacen bajar el precio, y los excesos de demanda (escasez), que lo hacen subir.</li>
+                <li>Los cambios en el equilibrio ocurren cuando las curvas de oferta o demanda se desplazan, afectando el precio y la cantidad de equilibrio.</li>
+            </ul>
+            <h3>La Medida de las Elasticidades</h3>
+            <p>Miden la sensibilidad de la cantidad demandada u ofrecida ante cambios en sus determinantes.</p>
+            <ul class="list-disc ml-6">
+                <li><strong>Elasticidad precio de la demanda (Ep):</strong> Mide la respuesta de la cantidad demandada a variaciones en el precio. Puede ser elástica (>1), inelástica (<1) o unitaria (=1). Los bienes de primera necesidad suelen tener demanda inelástica, mientras que los de lujo son más elásticos. Afecta directamente al ingreso total de la empresa.</li>
+                <li><strong>Elasticidad cruzada de la demanda:</strong> Mide la respuesta de la cantidad demandada de un bien ante cambios en el precio de otro bien. Es positiva para bienes sustitutos y negativa para bienes complementarios.</li>
+                <li><strong>Elasticidad ingreso de la demanda:</strong> Mide la respuesta de la cantidad demandada a cambios en la renta del consumidor. Es positiva para bienes normales y negativa para bienes inferiores. Los bienes de lujo tienen elasticidad ingreso mayor que 1, y los necesarios menor que 1. La curva de Engel la representa gráficamente.</li>
+                <li><strong>Elasticidad precio de la oferta:</strong> Mide la respuesta de la cantidad ofrecida a variaciones en el precio. Siempre es positiva. Depende de la capacidad de reacción de los productores y del plazo de tiempo (más inelástica a corto plazo, más elástica a largo plazo).</li>
+            </ul>
+        </div>
+
+        <!-- Sección de Equilibrio de Mercado (Capítulo III) -->
+        <div id="equilibrio-mercado-section" class="section-content">
+            <h2>Capítulo III: El Equilibrio de Mercado</h2>
+            <p>Reitera que el equilibrio de mercado es el punto donde los deseos de oferentes y demandantes coinciden, y la cantidad ofertada es igual a la demandada, a un precio de equilibrio. En este punto, el mercado "se vacía". Se mantiene <strong>"ceteris paribus"</strong> (todo lo demás constante).</p>
+            <ul class="list-disc ml-6">
+                <li>Si el precio cae por debajo del equilibrio, hay escasez o exceso de demanda, lo que presiona el precio al alza.</li>
+                <li>Si el precio sube por encima del equilibrio, hay abundancia o exceso de oferta, lo que presiona el precio a la baja.</li>
+            </ul>
+            <p>El equilibrio de mercado es una situación sin fuerzas internas que impulsen al cambio. Los mercados en equilibrio competitivo se consideran eficientes, maximizando el excedente de los consumidores y de los productores, así como la utilidad social.</p>
+            <p>El capítulo también menciona que el equilibrio de mercado es más un concepto teórico y que en la vida real rara vez se cumplen todas las condiciones, aunque mercados con bienes homogéneos (ej. petróleo, trigo) se aproximan.</p>
+            <h3>Excedentes del Mercado</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Excedente de los consumidores:</strong> Beneficio neto entre lo que pagan y lo que estaban dispuestos a pagar.</li>
+                <li><strong>Excedente de los productores:</strong> Beneficio neto entre el precio de venta y los costos de producción.</li>
+            </ul>
+            <p>El equilibrio se logra por la constante interacción entre compradores y vendedores y los ajustes de precios ante excedentes o escasez.</p>
+            <h3>Mercados Principales que Pueden Alcanzar Equilibrio</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Bienes y servicios:</strong> Cantidad ofertada igual a demandada a un precio de equilibrio.</li>
+                <li><strong>Trabajo:</strong> Trabajo ofrecido por familias igual a trabajo demandado por empresas a un salario de equilibrio.</li>
+                <li><strong>Capitales:</strong> Ahorro ofrecido por familias igual a préstamos demandados por empresas a un tipo de interés de equilibrio.</li>
+            </ul>
+            <p>El modelo de oferta y demanda es fundamental para explicar muchos fenómenos económicos, a pesar de no contemplar todas las variables de los mercados reales.</p>
+            <h3>Estructura del Mercado</h3>
+            <p>Analiza las distintas formas que puede adoptar el "conjunto de dispositivos" mediante los cuales compradores y vendedores se contactan. El intercambio de mercado genera ventajas de reasignación y especialización. Las formas de mercado se diferencian por el número de oferentes/demandantes, diferenciación de bienes, facilidad de acceso, información y movilidad de factores.</p>
+            <p>Las estructuras de mercado se clasifican en un espectro:</p>
+            <ul class="list-disc ml-6">
+                <li><strong>Competencia Perfecta:</strong> Gran número de oferentes y demandantes, producto homogéneo, libre acceso al mercado, transparencia y libre movilidad de factores. Las empresas son "aceptadoras de precios" y la publicidad no tiene sentido.</li>
+                <li><strong>Competencia Imperfecta:</strong> Incumplimiento de uno o más supuestos de competencia perfecta.
+                    <ul class="list-circle ml-6">
+                        <li><strong>Monopolio:</strong> Presencia de una empresa única en el mercado. El producto es homogéneo (único) y existen serias restricciones de acceso. El monopolista tiene fuerte influencia en el precio y rara vez recurre a publicidad competitiva. Puede ser legal o de hecho.</li>
+                        <li><strong>Competencia Monopolística:</strong> Gran número de vendedores, pero ofrecen productos diferenciados que satisfacen la misma necesidad. La diferenciación (real, personal, espacial) permite un relativo control sobre el precio. El acceso es relativamente fácil y la publicidad juega un papel importante.</li>
+                        <li><strong>Oligopolio:</strong> Número pequeño de empresas en el mercado. Sus políticas de precios y producción están condicionadas por la reacción de los competidores. Los productos pueden ser homogéneos o diferenciados, y el acceso es difícil. El control sobre el precio se logra a menudo mediante acuerdos.</li>
+                    </ul>
+                </li>
+            </ul>
+            <h3>Funciones del Mercado</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Primordial:</strong> Lograr el equilibrio entre oferta y demanda.</li>
+                <li><strong>Secundarias:</strong>
+                    <ul class="list-circle ml-6">
+                        <li>De cambio: Manifestación y creación de demanda (ej. publicidad), concentración y fraccionamiento de bienes.</li>
+                        <li>De oferta: Transporte y almacenaje.</li>
+                        <li>Auxiliares: Financiamiento, cobertura de riesgos (seguros) y normalización/tipificación de productos.</li>
+                    </ul>
+                </li>
+            </ul>
+            <h3>El Papel del Estado en la Economía</h3>
+            <ul class="list-disc ml-6">
+                <li>Tradicionalmente, el Estado tenía funciones limitadas (seguridad, justicia, obras públicas).</li>
+                <li>En el siglo XX, el papel del Estado se amplió y diversificó debido a crisis económicas (Gran Depresión) y guerras, que exigieron mayores gastos e intervención para amortiguar efectos sociales y estimular la producción.</li>
+                <li>El Banco Mundial destaca la importancia de un Estado eficaz para el desarrollo sostenible, con tareas fundamentales como establecer orden jurídico, mantener políticas estables, invertir en servicios básicos e infraestructura, proteger grupos vulnerables y defender el medio ambiente.</li>
+            </ul>
+            <h3>Sector Público Argentino y Financiamiento</h3>
+            <p>Componentes del sector público argentino: Administración Central, Administraciones Provinciales y Municipales, Organismos Descentralizados y Empresas del Estado. El financiamiento del sector público proviene de tributos (impuestos directos e indirectos), crédito público (interno/externo, privado/público) y emisión monetaria, ya que los ingresos por venta de bienes y servicios son insuficientes.</p>
+            <h3>Privatizaciones y Desregulación</h3>
+            <!-- Acordeón para Privatizaciones -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Privatizaciones
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Tendencia global desde los 80.</p>
+                    <p><strong>Razones:</strong> Insatisfacción con empresas estatales, búsqueda de eficiencia, reequipamiento, reducción de déficit fiscal y deuda pública, eliminación de corrupción y burocracia, fomento de la propiedad participada.</p>
+                    <p><strong>Problemas:</strong> Riesgo de monopolios privados, corrupción, soluciones fiscales a corto plazo y concentración de poder económico.</p>
+                    <p><strong>Privatizaciones en Argentina:</strong> Identificación de numerosas empresas públicas deficitarias y ejemplos del proceso desde 1990, destacando la recaudación e inversión asociada.</p>
+                    <ul class="list-disc ml-6">
+                        <li>1990 (08/11): Inician las privatizaciones en Argentina con la transferencia de redes de la ex ENTEL a Set-France Telecom y Telefónica.</li>
+                        <li>Después de 1990: Privatización de ferrocarriles (Rosario-Bahía Blanca), canales de TV y radios, concesiones viales, Aerolíneas Argentinas, SEGBA, SOMISA, compañías petroquímicas, un hipódromo, Altos Hornos Zapla y YPF.</li>
+                        <li>1992 (Junio): Las deudas previsionales de las empresas estatales argentinas ascienden a más de 1.000 millones de dólares (FF. CC. AA. debía 700 millones).</li>
+                        <li>1997: Las 100 mayores empresas de Argentina facturan 76.130 millones de dólares, con el 24.7% de esa cifra correspondiente a empresas privatizadas. Estas últimas obtienen el 64.3% de los beneficios totales de las 100 mayores empresas.</li>
+                        <li>1998 (Primer semestre): El Estado argentino ha recaudado 18.173 millones de dólares por privatizaciones desde 1990, y las empresas privatizadas han invertido 33.353 millones de dólares (37.8% del total de inversiones registradas en el período).</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Acordeón para Desregulación -->
+            <div class="accordion">
+                <div class="accordion-header">
+                    Desregulación
+                    <span>&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Eliminación de trabas a las relaciones económicas, privilegios y distorsiones, con antecedentes históricos y el Decreto 2284 de 1991 en Argentina como un hito.</p>
+                    <ul class="list-disc ml-6">
+                        <li>1991 (31/10): Se dicta el decreto 2284 de desregulación de la economía, eliminando normas y juntas reguladoras.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Mapa Mental -->
+        <div id="mapa-mental-section" class="section-content">
+            <h2>Mapa Mental: Conceptos Clave de Economía</h2>
+            <div>
+                <div class="mind-map-title">CAPÍTULO I: Introducción a la Economía</div>
+                <div class="mind-map-node">
+                    <div class="mind-map-subtitle">Definición de Economía:</div>
+                    <div class="mind-map-item">Etimología: "Oikos" (casa) y "nomos" (administración), que significa "administración de una casa".</div>
+                    <div class="mind-map-item">Problema fundamental: El dilema de "necesidades-bienes", donde las necesidades son ilimitadas pero los recursos para satisfacerlas son escasos.</div>
+                    <div class="mind-map-subtitle">Definiciones según autores:</div>
+                    <div class="mind-map-item">Alfred Marshall: "Estudio de las actividades del hombre en los actos corrientes de la vida".</div>
+                    <div class="mind-map-item">Mc Connell: "Ciencia social que se ocupa del problema de utilizar o administrar unos recursos escasos...".</div>
+                    <div class="mind-map-item">Bernard Shaw: "El arte de sacar el máximo provecho a la vida".</div>
+                    <div class="mind-map-item">Carácter científico: Es una ciencia social porque estudia el comportamiento del hombre como miembro de un grupo.</div>
+                </div>
+                <div class="mind-map-node">
+                    <div class="mind-map-subtitle">Interrogantes básicos de la sociedad:</div>
+                    <div class="mind-map-item">¿Qué y cuánto producir?.</div>
+                    <div class="mind-map-item">¿Cómo producir?.</div>
+                    <div class="mind-map-item">¿Para quién producir?.</div>
+                </div>
+                <div class="mind-map-node">
+                    <div class="mind-map-subtitle">Respuestas históricas a los interrogantes:</div>
+                    <div class="mind-map-item">Tradición: Seguir las ocupaciones de los padres (ej. Antiguo Egipto).</div>
+                    <div class="mind-map-item">Sistema de mando: Una autoridad central decide qué, cómo y para quién producir (ej. sistemas socialistas).</div>
+                    <div class="mind-map-item">Sistema de mercado: El mecanismo de precios de bienes y servicios determina la producción.</div>
+                </div>
+                <div class="mind-map-node">
+                    <div class="mind-map-subtitle">Doctrinas económicas históricas:</div>
+                    <div class="mind-map-item">Mercantilismo (siglos XVI-XVIII): El objetivo de la política nacional era la acumulación de dinero, oro y plata.</div>
+                    <div class="mind-map-subitem">Bullionistas: Primeros defensores de acumular metales preciosos.</div>
+                    <div class="mind-map-item">Fisiócratas (finales del siglo XVIII): Creían en el "orden natural" y que la riqueza provenía de la tierra.</div>
+                    <div class="mind-map-subitem">Principio clave: "Laissez faire et laissez passer" ("Dejar hacer, dejar pasar").</div>
+                </div>
+            </div>
+            <div class="mt-8">
+                <div class="mind-map-title">CAPÍTULO II: Oferta y Demanda. Conceptos básicos</div>
+                <div class="mind-map-node">
+                    <div class="mind-map-item">Problema básico: La escasez de recursos y el número creciente de necesidades.</div>
+                    <div class="mind-map-item">Concepto de eficiencia: Utilización de los recursos de la sociedad de la manera más provechosa posible para satisfacer necesidades y deseos.</div>
+                    <div class="mind-map-subtitle">Teoría de las necesidades:</div>
+                    <div class="mind-map-item">Definición: Sensación de carencia de algo unida al deseo de satisfacerla.</div>
+                    <div class="mind-map-item">Características: Ilimitadas en número, recurrentes, sustituibles, complementarias y pueden ser creadas artificialmente.</div>
+                    <div class="mind-map-subtitle">Tipos de necesidades:</div>
+                    <div class="mind-map-item">Por su urgencia: Primarias (esenciales) y Secundarias (culturales).</div>
+                    <div class="mind-map-item">Por su asiduidad: Regulares y Ocasionales.</div>
+                    <div class="mind-map-item">Por el tiempo: Presentes y Futuras.</div>
+                </div>
+            </div>
+            <div class="mt-8">
+                <div class="mind-map-title">CAPÍTULO III: El Equilibrio de Mercado</div>
+                <div class="mind-map-node">
+                    <div class="mind-map-subtitle">Equilibrio de mercado (Punto E):</div>
+                    <div class="mind-map-item">Es el punto en el que los deseos de los oferentes (vendedores) y los demandantes (compradores) coinciden.</div>
+                    <div class="mind-map-item">La cantidad ofrecida y la cantidad demandada son iguales.</div>
+                    <div class="mind-map-item">El mercado "se vacía".</div>
+                    <div class="mind-map-item">Condición Ceteris Paribus: Se asume que todos los demás factores que influyen en la oferta y la demanda, aparte del precio, se mantienen constantes.</div>
+                    <div class="mind-map-subtitle">Situaciones de desequilibrio:</div>
+                    <div class="mind-map-item">Precio por debajo del equilibrio: Se produce un exceso de demanda o escasez de oferta. La escasez provoca que los precios tiendan a subir hasta el punto de equilibrio.</div>
+                    <div class="mind-map-item">Precio por encima del equilibrio: Se produce un exceso de oferta o escasez de demanda. El excedente de productos sin vender hace que los precios tiendan a bajar hasta el punto de equilibrio.</div>
+                    <div class="mind-map-item">Importancia del equilibrio: Los mercados en equilibrio competitivo son eficientes, maximizando el excedente de los consumidores y de los productores, y no hay escasez o desperdicios de bienes.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Línea de Tiempo -->
+        <div id="linea-tiempo-section" class="section-content">
+            <h2>Línea de Tiempo de Conceptos y Eventos Económicos</h2>
+            <div id="timeline-container" class="space-y-4">
+                <!-- Los eventos de la línea de tiempo se añadirán dinámicamente aquí -->
+            </div>
+        </div>
+
+        <!-- Sección del Quiz -->
+        <div id="quiz-section" class="section-content">
+            <h2>Quiz de Economía</h2>
+            <div id="quiz-area" class="bg-gray-50 p-6 rounded-xl shadow-inner">
+                <div id="quiz-question" class="text-xl font-semibold mb-4 text-center"></div>
+                <div id="quiz-options" class="space-y-3 mb-6">
+                    <!-- Las opciones se añadirán dinámicamente aquí -->
+                </div>
+                <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+                <div class="flex justify-between items-center mt-6">
+                    <div id="quiz-score" class="text-lg font-medium">Puntaje: 0 / 0</div>
+                    <button id="next-question-button" class="quiz-button">Siguiente Pregunta</button>
+                </div>
+            </div>
+            <div id="quiz-results" class="hidden text-center mt-8 p-6 bg-blue-50 rounded-xl shadow-md">
+                <h3 class="text-2xl font-bold text-blue-800 mb-4">¡Quiz Terminado!</h3>
+                <p class="text-xl">Tu puntaje final es: <span id="final-score" class="font-extrabold text-blue-700"></span></p>
+                <button id="restart-quiz-button" class="quiz-button mt-6 bg-purple-600 hover:bg-purple-700">Reiniciar Quiz</button>
+            </div>
+        </div>
+
+        <!-- Sección de Podcast -->
+        <div id="podcast-section" class="section-content">
+            <h2>Podcast de Economía</h2>
+        
+            <div class="flex justify-center mt-6">
+                <audio controls class="w-full max-w-md rounded-lg shadow-md">
+                    <!-- Puedes reemplazar 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' con la URL de tu archivo de audio real -->
+                    <source src="https://raw.githubusercontent.com/ayegamarra5-ship-it/miaudio/main/descarga.mp3">
+                    Tu navegador no soporta el elemento de audio.
+                </audio>
+            </div>
+        
+        </div>
+
+    </div>
+
+    <script>
+        // Datos para las preguntas del quiz
+        const quizQuestions = [
+            {
+                question: "¿Cuál es el origen etimológico de la palabra 'Economía'?",
+                options: [
+                    "Proviene del latín “aequus” y “nomen” (reglas justas).",
+                    "Proviene de las voces griegas “oikos” (familia, casa o comunidad doméstica) y “nomos” (ley, gobierno o administración).",
+                    "Deriva del sánscrito “artha” (riqueza) y “shastra” (ciencia).",
+                    "Viene del alemán “Wirtschaft” (gestión económica)."
+                ],
+                answer: "Proviene de las voces griegas “oikos” (familia, casa o comunidad doméstica) y “nomos” (ley, gobierno o administración).",
+                explanation: "Etimológicamente, la palabra 'Economía' proviene de las voces griegas “oikos” (familia, casa o comunidad doméstica) y “nomos” (ley, gobierno o administración), significando el gobierno o administración de una casa."
+            },
+            {
+                question: "Según las fuentes, ¿cuáles son las dos ideas básicas que contienen todas las definiciones de economía?",
+                options: [
+                    "Gobierno y administración.",
+                    "Producción y consumo.",
+                    "Necesidades ilimitadas y recursos escasos.",
+                    "Oferta y demanda."
+                ],
+                answer: "Necesidades ilimitadas y recursos escasos.",
+                explanation: "El problema económico fundamental reside en el dilema 'necesidades-bienes': las necesidades humanas son ilimitadas, mientras que los bienes y recursos disponibles para satisfacerlas son escasos."
+            },
+            {
+                question: "¿Cuáles son los tres interrogantes clásicos que se formula la sociedad para abordar el problema económico?",
+                options: [
+                    "¿Cuándo, dónde y por qué producir?",
+                    "¿Qué y cuánto producir, cómo producir, y para quién producir?",
+                    "¿Quién consume, cuánto gasta y qué invierte?",
+                    "¿Qué impuestos cobrar, cómo distribuir y a quién beneficiar?"
+                ],
+                answer: "Qué y cuánto producir, cómo producir, y para quién producir.",
+                explanation: "Las sociedades han formulado tres interrogantes clásicos sobre cómo manejar la escasez: ¿Qué producir y en qué cantidades?, ¿Cómo producir?, y ¿Para quién producir?"
+            },
+            {
+                question: "¿Qué significa el término 'escasez' en economía?",
+                options: [
+                    "La falta total de bienes y servicios.",
+                    "Un concepto relativo que implica que hay un deseo de adquirir una cantidad de bienes y servicios mayor que la disponible.",
+                    "La limitación de recursos naturales en un país.",
+                    "El empobrecimiento de una nación."
+                ],
+                answer: "Un concepto relativo que implica que hay un deseo de adquirir una cantidad de bienes y servicios mayor que la disponible.",
+                explanation: "La escasez es un concepto relativo que implica que hay un deseo de adquirir una cantidad de bienes y servicios mayor que la disponible. Esta escasez es una 'ley milenaria'."
+            },
+            {
+                question: "¿Cuál es la diferencia principal entre Microeconomía y Macroeconomía?",
+                options: [
+                    "La Microeconomía estudia el sector público y la Macroeconomía el sector privado.",
+                    "La Microeconomía estudia las acciones económicas de individuos y grupos definidos (empresas, hogares), mientras que la Macroeconomía estudia la economía en su conjunto (empleo global, inversión, renta nacional).",
+                    "La Microeconomía analiza la producción a corto plazo y la Macroeconomía a largo plazo.",
+                    "La Microeconomía se enfoca en países desarrollados y la Macroeconomía en países en desarrollo."
+                ],
+                answer: "La Microeconomía estudia las acciones económicas de individuos y grupos definidos (empresas, hogares), mientras que la Macroeconomía estudia la economía en su conjunto (empleo global, inversión, renta nacional).",
+                explanation: "La Microeconomía estudia las acciones económicas de individuos y grupos definidos (hogares, empresas) y los precios de bienes, servicios y factores de producción considerados individualmente. La Macroeconomía estudia la economía en su conjunto, expresada en agregados económicos como empleo global, inversión, consumo y renta nacional."
+            },
+            {
+                question: "¿Qué indica la 'Ley de Demanda Decreciente'?",
+                options: [
+                    "Cuando la oferta aumenta, la demanda disminuye.",
+                    "Cuando el precio de un bien sube, la cantidad demandada tiende a disminuir, y viceversa, manteniendo todo lo demás constante.",
+                    "La demanda de un bien siempre decrece con el tiempo.",
+                    "Los ingresos de los consumidores disminuyen la demanda."
+                ],
+                answer: "Cuando el precio de un bien sube, la cantidad demandada tiende a disminuir, y viceversa, manteniendo todo lo demás constante.",
+                explanation: "La 'Ley de la Demanda Decreciente' establece que la cantidad demandada de un bien está inversamente relacionada con su precio. Cuando el precio de un bien sube, la cantidad demandada tiende a disminuir, y viceversa."
+            },
+            {
+                question: "¿Qué significa el 'equilibrio de mercado'?",
+                options: [
+                    "Cuando el gobierno fija los precios para evitar la inflación.",
+                    "Es un punto donde la cantidad de bienes demandados por los consumidores iguala a la cantidad ofertada por las empresas, lográndose un precio y una cantidad de equilibrio donde el mercado 'se vacía'.",
+                    "Una situación en la que los productores obtienen el máximo beneficio.",
+                    "El punto donde las importaciones igualan a las exportaciones."
+                ],
+                answer: "Es un punto donde la cantidad de bienes demandados por los consumidores iguala a la cantidad ofertada por las empresas, lográndose un precio y una cantidad de equilibrio donde el mercado 'se vacía'.",
+                explanation: "El equilibrio de mercado se alcanza cuando la cantidad demandada es igual a la cantidad ofrecida a un precio determinado (precio de equilibrio). En este punto, el mercado 'se vacía'."
+            },
+            {
+                question: "Nombra una característica del mercado de competencia perfecta.",
+                options: [
+                    "Pocos vendedores con productos diferenciados.",
+                    "Fuertes restricciones de acceso para nuevas empresas.",
+                    "Un mercado atomizado, donde hay un gran número de vendedores y ninguno puede influir en el precio.",
+                    "Publicidad agresiva para captar clientes."
+                ],
+                answer: "Un mercado atomizado, donde hay un gran número de vendedores y ninguno puede influir en el precio.",
+                explanation: "En un mercado de competencia perfecta, existe un gran número de oferentes y demandantes, el producto es homogéneo, hay libre acceso al mercado, transparencia y libre movilidad de factores. Las empresas son 'aceptadoras de precios'."
+            },
+            {
+                question: "¿Qué significa la cláusula 'ceteris paribus' en el análisis económico?",
+                options: [
+                    "Estudiar la economía en un contexto internacional.",
+                    "Analizar todos los factores económicos al mismo tiempo.",
+                    "Significa 'manteniendo inalterados todos los demás factores' o 'permaneciendo iguales todos los demás elementos', utilizada para analizar el comportamiento de una sola variable.",
+                    "La ley de la oferta y la demanda siempre se cumple."
+                ],
+                answer: "Significa 'manteniendo inalterados todos los demás factores' o 'permaneciendo iguales todos los demás elementos', utilizada para analizar el comportamiento de una sola variable.",
+                explanation: "La estática comparativa estudia y compara posiciones de equilibrio sin considerar el proceso de transición ('ceteris paribus'), lo que significa 'manteniendo inalterados todos los demás factores'."
+            },
+            {
+                question: "¿Cuál es una de las principales razones para llevar a cabo privatizaciones, según las fuentes?",
+                options: [
+                    "Aumentar el control estatal sobre la economía.",
+                    "Reducir la deuda externa a largo plazo sin impacto fiscal inmediato.",
+                    "Aumentar la eficiencia global de la economía a través de la competencia y la desregulación.",
+                    "Incrementar los empleos en el sector público."
+                ],
+                answer: "Aumentar la eficiencia global de la economía a través de la competencia y la desregulación.",
+                explanation: "Las razones para las privatizaciones incluyen la insatisfacción con empresas estatales, la búsqueda de eficiencia, reequipamiento, reducción de déficit fiscal y deuda pública, eliminación de corrupción y burocracia, y fomento de la propiedad participada."
+            }
+        ];
+
+        // Datos para la línea de tiempo
+        const timelineEvents = [
+            { year: "Antigüedad (384-322 AC)", event: "Aristóteles define la economía como 'la ciencia del abastecimiento que trata del arte de la adquisición', y desde el punto de vista etimológico, como el estudio del 'Gobierno o administración de una casa' (oikos + nomos)." },
+            { year: "Antiguo Testamento", event: "Se establece la sentencia 'ganarás el pan con el sudor de tu frente', reflejando la constante histórica de la necesidad de trabajar frente a la escasez." },
+            { year: "Siglo XVIII AC (Código Hammurabi)", event: "El Código Hammurabi de la antigua Babilonia impone un rígido control de precios y salarios." },
+            { year: "Siglo VI AC (China)", event: "Existen reglamentaciones detalladas de la vida comercial y control gubernamental de precios." },
+            { year: "Siglo III DC (Roma)", event: "El edicto de Dioclesiano (284 DC) fija precios máximos y niveles salariales." },
+            { year: "Siglo XVI a mediados del Siglo XVIII", event: "<strong>Mercantilismo:</strong> Surge en Estados Nacionales como España, Portugal, Francia e Inglaterra. Se enfoca en la acumulación de dinero (oro y plata) como objetivo de la política nacional, impulsando actividades lucrativas como la manufactura, el comercio y la banca. Los 'bullionistas' se centran en ganar y retener metales preciosos." },
+            { year: "1580-1650 (Antonio Serra)", event: "Sostiene en su obra 'Breve tratado sobre las causas que pueden crear abundancia de oro y plata en los reinos que carecen de minas' que la manufactura es superior a la agricultura para la acumulación de dinero." },
+            { year: "1651 (Acta de Navegación de Cromwell)", event: "Ejemplo de mercantilismo en Inglaterra, exigiendo que las importaciones inglesas fueran transportadas en naves construidas por ingleses." },
+            { year: "1619-1683 (Jean Colbert)", event: "Ministro de Luis XIV, implementa ordenanzas mercantilistas como la especificación de hilos en telas de Dijón." },
+            { year: "Fines del Siglo XVIII", event: "La filosofía del individualismo cobra fuerza, criticando la subordinación de intereses individuales al Estado." },
+            { year: "1632-1704 (John Locke)", event: "Destaca los derechos naturales a la vida, la libertad y la propiedad, afirmando que el valor de un producto natural proviene del trabajo invertido en él." },
+            { year: "Fisiócratas", event: "Primera escuela moderna de pensadores que se autodenominan 'economistas'. Influenciados por el concepto de Ley natural, crean el término 'laissez faire'." },
+            { year: "1694-1774 (Francois Quesnay)", event: "Fundador de la escuela fisiócrata, postula que la riqueza proviene de la tierra ('produit net') y crea la 'tabla económica' para ilustrar la circulación de productos y dinero." },
+            { year: "Finales del Siglo XVIII (Revolución Industrial)", event: "Revolución Industrial en Inglaterra y sur de Escocia." },
+            { year: "1776 (Adam Smith)", event: "Publica 'Investigación sobre la Naturaleza y causa de la Riqueza de las Naciones', exaltando el interés individual, distinguiendo valor de uso y valor de cambio, y promoviendo la producción como única fuente de riqueza, a través del trabajo, la división del trabajo y la maquinaria. Considerado fundador de la microeconomía." },
+            { year: "1798 (Thomas Malthus)", event: "Publica 'Ensayo sobre el principio de la Población', enunciando la Ley de Rendimientos Decrecientes y su profecía sobre el crecimiento poblacional geométrico frente a una producción alimentaria que no puede equipararse." },
+            { year: "Siglo XIX", event: "Movimiento de Socialistas Utópicos y desarrollo del Socialismo Científico." },
+            { year: "1803 (Jean-Baptiste Say)", event: "Define la economía como 'la ciencia que estudia la producción, distribución y consumo de la riqueza'." },
+            { year: "1817 (David Ricardo)", event: "Define la economía política como el estudio de 'la distribución de los productos de la tierra, el trabajo y el capital'. Postula el principio de la Ventaja Comparativa y la teoría de la Renta de la Tierra." },
+            { year: "1772-1837 (Charles Fourier)", event: "Propone el plan del falansterio (Socialista Utópico)." },
+            { year: "1771-1858 (Robert Owen)", event: "Propone un sistema cooperativo sin capitalistas para mejorar la situación de los trabajadores, e inspira el movimiento obrero británico y las cooperativas de consumo (Socialista Utópico)." },
+            { year: "Segunda mitad del Siglo XIX", event: "Desarrollo del Socialismo Científico." },
+            { year: "1818-1883 (Karl Marx)", event: "Profeta del socialismo y autor de 'El Capital', introduce tesis como el Materialismo Histórico, la Lucha de Clases, la Teoría Marxista del Valor (basada en el trabajo humano), la Teoría de la Plusvalía, la Acumulación de Capitales y la Proletarización Creciente, culminando en su Tesis Catastrófica sobre el fin del capitalismo." },
+            { year: "1890 (Alfred Marshall)", event: "Establece una línea divisoria entre las definiciones clásicas y contemporáneas de la economía, enfocándose en el 'logro y el uso de las condiciones materiales del bienestar'. También, junto a Stanley Jevons, es una figura central en el renacer del pensamiento clásico, conocido como pensamiento neoclásico." },
+            { year: "Finales del Siglo XIX – Principios del Siglo XX", event: "<strong>Neoclásicos:</strong> Surge el pensamiento neoclásico, estudiando conceptos como mercado perfecto, ley de la indiferencia, utilidad final y marginal, y el concepto de equilibrio en micro y macroeconomía." },
+            { year: "Décadas de 1920-1930 (Gran Depresión en EEUU)", event: "Socava los cimientos de la teoría clásica del empleo. Los gastos del Gobierno federal en EEUU aumentan significativamente." },
+            { year: "1929-1939 (EEUU)", event: "Los gastos del Gobierno federal aumentaron de 3 mil millones a 9 mil millones de dólares, parte de ello destinado a generar empleo." },
+            { year: "Década de 1930", event: "Desarrollo del Keynesianismo." },
+            { year: "1936 (John Maynard Keynes)", event: "Publica 'Teoría General del Empleo, el Interés y el Dinero', ofreciendo una nueva explicación del nivel de empleo en economías capitalistas y argumentando que la economía moderna no logra automáticamente el pleno empleo, pudiendo existir equilibrio con desempleo. Propone la intervención estatal a través del gasto público." },
+            { year: "Década de 1940 (Experimento Socialista Inglés)", event: "Presenta tres logros importantes: plena ocupación, seguridad social y redistribución del ingreso." },
+            { year: "1944 (Bretton Woods)", event: "Conferencia donde los países ganadores de la Segunda Guerra Mundial deciden crear el FMI y el Banco Mundial, iniciando un proceso de liberalización en la mayoría de los países industriales." },
+            { year: "Décadas de 1950 y 1960 (Países Subdesarrollados)", event: "Las regulaciones tienen como objetivo acelerar el desarrollo industrial, controlar inversiones y estimular actividades." },
+            { year: "Segunda mitad del Siglo XX", event: "<strong>Monetarismo:</strong> Milton Friedman (Premio Nobel 1976) lidera esta escuela, afirmando que los precios de bienes y servicios reflejan los cambios de la oferta monetaria y abogando por su control moderado, combatiendo la intervención estatal." },
+            { year: "Década de 1970", event: "La demanda de carbón se incrementa debido a fuertes aumentos en los precios de los productos petrolíferos." },
+            { year: "Décadas de 1980", event: "Principios de los 80: Las privatizaciones son altamente resistidas. En Francia se nacionalizan empresas, mientras que en Gran Bretaña y España comienzan procesos privatizadores. Última década del siglo XX: Enorme descenso en el precio de las computadoras personales, atrayendo a nuevos compradores y revolucionando su uso." },
+            { year: "Finales de los 80", event: "El proceso de liberalización y desregulación llega a los países subdesarrollados." },
+            { year: "1989-1991", event: "Gobiernos alrededor del mundo venden casi 100.000 millones de dólares de activos públicos." },
+            { year: "Década de 1990 (Argentina)", event: "La ley de convertibilidad, desregulación de mercados y reforma del Estado impulsan un proceso de especialización industrial orientado a las exportaciones. La industria crece, pero el empleo en el sector manufacturero disminuye." },
+            { year: "1990 (08/11) (Argentina)", event: "Inician las privatizaciones en Argentina con la transferencia de redes de la ex ENTEL a Set-France Telecom y Telefónica." },
+            { year: "Después de 1990 (Argentina)", event: "Privatización de ferrocarriles (Rosario-Bahía Blanca), canales de TV y radios, concesiones viales, Aerolíneas Argentinas, SEGBA, SOMISA, compañías petroquímicas, un hipódromo, Altos Hornos Zapla y YPF." },
+            { year: "1991 (31/10) (Argentina)", event: "Se dicta el decreto 2284 de desregulación de la economía, eliminando normas y juntas reguladoras." },
+            { year: "1992 (Junio) (Argentina)", event: "Las deudas previsionales de las empresas estatales argentinas ascienden a más de 1.000 millones de dólares (FF. CC. AA. debía 700 millones)." },
+            { year: "1997 (Argentina)", event: "Las 100 mayores empresas de Argentina facturan 76.130 millones de dólares, con el 24.7% de esa cifra correspondiente a empresas privatizadas. Estas últimas obtienen el 64.3% de los beneficios totales de las 100 mayores empresas." },
+            { year: "1998 (Primer semestre) (Argentina)", event: "El Estado argentino ha recaudado 18.173 millones de dólares por privatizaciones desde 1990, y las empresas privatizadas han invertido 33.353 millones de dólares (37.8% del total de inversiones registradas en el período)." },
+            { year: "2000-2004 (Argentina)", event: "El sector agrícola representa en promedio un 8.5% del PIB y emplea aproximadamente el 8% de la población activa." },
+            { year: "2001 (Argentina)", event: "Crisis económica que revierte la tendencia del cambio estructural en la economía, afectando al sector servicios." },
+            { year: "2002-2003 (Argentina)", event: "Se logra la apertura de casi 60 mercados para la carne vacuna argentina." },
+            { year: "2004 (Argentina)", event: "Recuperación del ingreso de los consumidores impulsa la participación de los servicios en las tasas de crecimiento del producto. La cabaña argentina de ganado vacuno se estima en 53 millones de cabezas, con una expansión del 8.2% anual." },
+            { year: "2005 (Argentina)", event: "La producción industrial alcanza un récord, creciendo un 7.7% respecto a 2004 y superando el nivel máximo de 1998. Las industrias automotriz y construcción son las principales impulsoras. La producción de petróleo cae cerca del 3%. El ratio reservas/producción cae a 12 años, y las reservas son un 13% menores a 2004. La inversión en actividad minera supera los 2.500 millones de pesos. La cantidad de teléfonos móviles en servicio aumenta 68.2% anual, llegando a 21.015.000 unidades. La cantidad de líneas telefónicas fijas sube 1.6% anual, llegando a 8.884.000 líneas. La producción de caucho y plástico aumenta un 10.3% anual. Las editoriales argentinas publican 17.825 nuevos títulos (5.5% más que en 2004) y más de 61 millones de ejemplares. El gobierno argentino rescinde el contrato de concesión de Aguas Argentinas en marzo." },
+            { year: "2006 (Perspectivas para Argentina)", event: "Se espera que la producción industrial continúe con niveles altos, alta ocupación y fuertes inversiones. Las empresas automovilísticas prevén invertir cerca de 1.000 millones de pesos (350 millones de dólares)." }
+        ];
+
+        // Variables globales para el quiz
+        let currentQuizIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        /**
+         * Mezcla un array de elementos de forma aleatoria.
+         * @param {Array} array - El array a mezclar.
+         */
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        /**
+         * Muestra la pregunta actual del quiz y sus opciones.
+         */
+        function displayQuizQuestion() {
+            const questionData = quizQuestions[currentQuizIndex];
+            document.getElementById('quiz-question').textContent = `${currentQuizIndex + 1}. ${questionData.question}`;
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = ''; // Limpia opciones anteriores
+            document.getElementById('quiz-feedback').classList.add('hidden'); // Oculta retroalimentación
+            document.getElementById('next-question-button').disabled = true; // Deshabilita el botón siguiente
+            document.getElementById('next-question-button').textContent = 'Siguiente Pregunta'; // Restablece texto del botón
+            selectedOption = null; // Restablece la opción seleccionada
+
+            // Mezcla las opciones para que no aparezcan siempre en el mismo orden
+            const shuffledOptions = [...questionData.options];
+            shuffleArray(shuffledOptions);
+
+            shuffledOptions.forEach(optionText => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option';
+                optionDiv.textContent = optionText;
+                // Añade un listener para seleccionar la opción
+                optionDiv.addEventListener('click', () => selectOption(optionDiv, optionText));
+                optionsContainer.appendChild(optionDiv);
+            });
+            updateQuizScoreDisplay(); // Actualiza el puntaje en la interfaz
+        }
+
+        /**
+         * Maneja la selección de una opción en el quiz.
+         * @param {HTMLElement} selectedDiv - El div de la opción seleccionada.
+         * @param {string} optionText - El texto de la opción seleccionada.
+         */
+        function selectOption(selectedDiv, optionText) {
+            // Elimina las clases 'selected', 'correct', 'incorrect' de todas las opciones
+            document.querySelectorAll('.quiz-option').forEach(div => {
+                div.classList.remove('selected', 'correct', 'incorrect');
+            });
+
+            selectedDiv.classList.add('selected'); // Marca la opción como seleccionada
+            selectedOption = optionText;
+            document.getElementById('next-question-button').disabled = false; // Habilita el botón siguiente
+        }
+
+        /**
+         * Comprueba la respuesta seleccionada, proporciona retroalimentación y avanza a la siguiente pregunta o muestra los resultados finales.
+         */
+        function checkAnswerAndProceed() {
+            const questionData = quizQuestions[currentQuizIndex];
+            const feedbackDiv = document.getElementById('quiz-feedback');
+            const optionsDivs = document.querySelectorAll('.quiz-option');
+            let isCorrect = false;
+
+            // Comprueba si la opción seleccionada es correcta
+            if (selectedOption === questionData.answer) {
+                score++;
+                isCorrect = true;
+            }
+
+            // Resalta las respuestas correctas/incorrectas
+            optionsDivs.forEach(optionDiv => {
+                if (optionDiv.textContent === questionData.answer) {
+                    optionDiv.classList.add('correct'); // Marca la respuesta correcta
+                }
+                if (optionDiv.classList.contains('selected') && !isCorrect) {
+                    optionDiv.classList.add('incorrect'); // Marca la respuesta seleccionada como incorrecta si no lo es
+                }
+                // Deshabilita clics posteriores en las opciones una vez respondido
+                optionDiv.style.pointerEvents = 'none';
+            });
+
+            // Muestra la retroalimentación
+            feedbackDiv.innerHTML = isCorrect ? `¡Correcto! ✅ <br>${questionData.explanation}` : `Incorrecto. ❌ La respuesta correcta era: "${questionData.answer}". <br>${questionData.explanation}`;
+            feedbackDiv.classList.remove('hidden');
+
+            updateQuizScoreDisplay(); // Actualiza el puntaje
+
+            // Cambia el texto del botón si es la última pregunta
+            if (currentQuizIndex === quizQuestions.length - 1) {
+                document.getElementById('next-question-button').textContent = 'Ver Resultados';
+            }
+            // Cambia el controlador de eventos del botón para avanzar o mostrar resultados
+            document.getElementById('next-question-button').onclick = () => {
+                if (currentQuizIndex < quizQuestions.length - 1) {
+                    currentQuizIndex++;
+                    displayQuizQuestion();
+                } else {
+                    showQuizResults();
+                }
+            };
+        }
+
+        /**
+         * Actualiza la visualización del puntaje del quiz.
+         */
+        function updateQuizScoreDisplay() {
+            document.getElementById('quiz-score').textContent = `Puntaje: ${score} / ${currentQuizIndex + (selectedOption !== null ? 1 : 0)}`;
+        }
+
+        /**
+         * Muestra los resultados finales del quiz.
+         */
+        function showQuizResults() {
+            document.getElementById('quiz-area').classList.add('hidden'); // Oculta el área del quiz
+            const resultsDiv = document.getElementById('quiz-results');
+            resultsDiv.classList.remove('hidden'); // Muestra el área de resultados
+            document.getElementById('final-score').textContent = `${score} de ${quizQuestions.length}`; // Muestra el puntaje final
+        }
+
+        /**
+         * Reinicia el quiz a su estado inicial.
+         */
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            score = 0;
+            document.getElementById('quiz-results').classList.add('hidden'); // Oculta resultados
+            document.getElementById('quiz-area').classList.remove('hidden'); // Muestra el área del quiz
+            // Restablece el controlador de eventos del botón a la función original de comprobación
+            document.getElementById('next-question-button').onclick = checkAnswerAndProceed;
+            displayQuizQuestion(); // Muestra la primera pregunta
+        }
+
+        /**
+         * Renderiza la línea de tiempo dinámicamente.
+         */
+        function renderTimeline() {
+            const timelineContainer = document.getElementById('timeline-container');
+            timelineContainer.innerHTML = ''; // Limpia el contenido anterior
+
+            timelineEvents.forEach(event => {
+                const eventDiv = document.createElement('div');
+                eventDiv.className = 'timeline-event';
+                eventDiv.innerHTML = `
+                    <div class="year text-blue-600 text-lg">${event.year}</div>
+                    <div class="description text-gray-700">${event.event}</div>
+                `;
+                timelineContainer.appendChild(eventDiv);
+            });
+        }
+
+        /**
+         * Configura la lógica de navegación entre secciones.
+         */
+        function setupNavigation() {
+            const navButtons = document.querySelectorAll('.nav-button');
+            const sections = document.querySelectorAll('.section-content');
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Elimina la clase 'active' de todos los botones y secciones
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    sections.forEach(sec => sec.classList.remove('active'));
+
+                    // Añade la clase 'active' al botón clickeado y a su sección correspondiente
+                    button.classList.add('active');
+                    const targetSectionId = button.id.replace('nav-', '');
+                    document.getElementById(targetSectionId + '-section').classList.add('active');
+
+                    // Manejo especial para el quiz y la línea de tiempo al navegar a ellos
+                    if (targetSectionId === 'quiz') {
+                        restartQuiz(); // Asegura que el quiz siempre inicie fresco
+                    }
+                    if (targetSectionId === 'linea-tiempo') {
+                        renderTimeline(); // Renderiza la línea de tiempo
+                    }
+                });
+            });
+        }
+
+        /**
+         * Configura la funcionalidad de los acordeones (secciones colapsables).
+         */
+        function setupAccordions() {
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const arrow = header.querySelector('span'); // Obtiene la flecha dentro del encabezado
+                    // Alterna la clase 'active' para mostrar/ocultar el contenido y rotar la flecha
+                    if (content.classList.contains('active')) {
+                        content.classList.remove('active');
+                        header.classList.remove('active'); // También remueve la clase active del header para la rotación de la flecha
+                    } else {
+                        content.classList.add('active');
+                        header.classList.add('active'); // Añade la clase active al header
+                    }
+                });
+            });
+        }
+
+        // Inicializa la aplicación cuando el DOM esté completamente cargado
+        document.addEventListener('DOMContentLoaded', () => {
+            setupNavigation();
+            setupAccordions();
+            // Inicializa el quiz para que esté listo al cargar la página
+            displayQuizQuestion();
+            // Asigna el evento click al botón 'Siguiente Pregunta'
+            document.getElementById('next-question-button').addEventListener('click', checkAnswerAndProceed);
+            // Asigna el evento click al botón 'Reiniciar Quiz'
+            document.getElementById('restart-quiz-button').addEventListener('click', restartQuiz);
+            // Renderiza la línea de tiempo (aunque la sección esté oculta por defecto)
+            renderTimeline();
+        });
+    </script>
+</body>
+</html>
